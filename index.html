@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fff8f3" />
   <title>Happy New Year 2027, Lasya!</title>
-  <meta name="description" content="A cute pastel confetti scrapbook made just for Lasya to celebrate 2027." />
+  <meta name="description" content="A 3-minute pastel confetti scrapbook film made just for Lasya to celebrate 2027." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff8fb1'/%3E%3Cpath d='M32 10l6.4 13.8 15.1 1.8-11.2 10.4 3 14.9L32 43.5 18.7 50.9l3-14.9-11.2-10.4 15.1-1.8z' fill='%23ffd66b' stroke='%233b234a' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,60 +15,108 @@
 <body>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
   <div class="pastel-bg" aria-hidden="true"></div>
+  <div id="reelBar" class="reel-bar" aria-hidden="true"></div>
 
   <!-- Intro Gate -->
   <div id="introGate" class="gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <div class="gate-card">
       <div class="tape-strip" aria-hidden="true"></div>
-      <div class="gate-badge">SPECIAL MAIL &middot; 2027</div>
+      <div class="gate-badge">3-MIN SCRAPBOOK FILM &middot; 2027</div>
       <h1 id="gateTitle" class="gate-title">Psst, <em>Lasya!</em></h1>
-      <p class="gate-copy">Someone folded a tiny pastel scrapbook full of confetti &amp; giggles just for you. Turn on the bubbly marimba tunes?</p>
+      <p class="gate-copy">Get comfy! Someone made a cute 3-minute pastel movie full of confetti &amp; giggles just for you. Turn on the tunes?</p>
       <div class="gate-actions">
-        <button id="startWithSound" class="btn btn-pink" type="button">Yes, play tunes!</button>
-        <button id="startSilent" class="btn btn-cream" type="button">Silent mode</button>
+        <button id="startWithSound" class="btn btn-pink" type="button">Play with tunes!</button>
+        <button id="startSilent" class="btn btn-cream" type="button">Watch silently</button>
       </div>
     </div>
   </div>
 
-  <div id="reelBar" class="reel-bar" aria-hidden="true"></div>
-
-  <!-- Header HUD -->
+  <!-- Minimal Top HUD (No Next/Back buttons) -->
   <header class="hud">
     <div class="sticker-pill">For Lasya &hearts;</div>
-    <nav id="progressDots" class="progress-dots" aria-label="Story scenes"></nav>
     <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle music" aria-pressed="false" title="Toggle music">
       <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
     </button>
   </header>
 
-  <main class="stage">
-    <!-- Scene 0: Opening -->
-    <section class="scene active" data-scene="0">
+  <main class="stage" id="stage">
+    <!-- 0 -->
+    <section class="scene active" data-duration="6500">
       <div class="scene-inner center-text">
-        <span class="chip chip-yellow anim-in">Dec 31 &middot; Tiny surprise</span>
+        <span class="chip chip-yellow anim-in">Scene 01 &middot; Tiny surprise</span>
         <h2 class="display-xl anim-in d1">Hiiii <em>Lasya!!</em></h2>
-        <p class="subline anim-in d2">I was just making a very serious list of people who make life ten times brighter...</p>
-        <p class="hand-note anim-in d3">(spoiler: you topped the list immediately.)</p>
+        <p class="subline anim-in d2">Freeze for three minutes—this little corner of the internet is all yours.</p>
       </div>
     </section>
 
-    <!-- Scene 1: Realization -->
-    <section class="scene" data-scene="1">
+    <!-- 1 -->
+    <section class="scene" data-duration="7500">
+      <div class="scene-inner center-text">
+        <span class="chip chip-pink anim-in">Confession</span>
+        <h2 class="display-md anim-in d1">I was making a very serious list of people who make life brighter...</h2>
+        <p class="hand-note anim-in d2">(spoiler: you topped it in 0.2 seconds.)</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="scene" data-duration="8000">
       <div class="scene-inner center-text">
         <span class="chip chip-lilac anim-in">Quick check</span>
-        <h2 class="display-md anim-in d1">Wait... 2027 is literally knocking on the door!</h2>
+        <h2 class="display-md anim-in d1">Can you actually believe 2026 is almost over?</h2>
         <div class="sticker-row anim-in d2" aria-hidden="true">
           <span class="float-sticker s-pink">BYE 2026</span>
           <span class="float-sticker s-mint">HELLO 2027</span>
           <span class="float-sticker s-yellow">NEW ERA</span>
         </div>
-        <p class="subline anim-in d3">And I refused to just forward you a boring WhatsApp graphic.</p>
+        <p class="subline anim-in d3">Feels like we blinked and ended up at December 31.</p>
       </div>
     </section>
 
-    <!-- Scene 2: Fake Chat -->
-    <section class="scene" data-scene="2">
+    <!-- 3 -->
+    <section class="scene" data-duration="9000">
+      <div class="scene-inner center-text">
+        <span class="chip chip-mint anim-in">Tiny rewind</span>
+        <h2 class="display-md anim-in d1">2026 had a little bit of everything...</h2>
+        <div class="recap-chips anim-in d2">
+          <span>unplanned giggles</span>
+          <span>chaotic stories</span>
+          <span>overthinking hours</span>
+          <span>core memories</span>
+        </div>
+        <p class="hand-note anim-in d3">and honestly, you made it way more fun.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="scene" data-duration="9000">
+      <div class="scene-inner center-text">
+        <span class="chip chip-yellow anim-in">Real talk</span>
+        <h2 class="display-md anim-in d1">Even on the messy, exhausting days...</h2>
+        <p class="subline anim-in d2">you never lost that sweet, sparkly spark that makes people feel instantly comfortable around you.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="scene" data-duration="9500">
+      <div class="scene-inner center-text">
+        <span class="chip chip-pink anim-in">Thank you</span>
+        <h2 class="display-md anim-in d1">Thank you for being so effortlessly, unapologetically you.</h2>
+        <p class="hand-note anim-in d2">never, ever shrink that energy.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="scene" data-duration="8000">
+      <div class="scene-inner center-text">
+        <span class="chip chip-lilac anim-in">So earlier tonight</span>
+        <h2 class="display-md anim-in d1">I opened our chat to send a New Year wish...</h2>
+        <p class="subline anim-in d2">and started typing something super basic.</p>
+      </div>
+    </section>
+
+    <!-- 7: Fake Chat -->
+    <section class="scene" data-scene="chat" data-duration="11000">
       <div class="scene-inner center-text">
         <span class="chip chip-mint anim-in">Caught in 4K</span>
         <div class="phone-card anim-in d1">
@@ -81,43 +129,89 @@
           <div class="phone-msg-in">omg happy new year soon!!</div>
           <div class="phone-input-bar">
             <span id="typedMsg" class="typed-msg"></span><span class="caret" aria-hidden="true"></span>
-            <button id="fakeSendBtn" class="fake-send" type="button">Send</button>
+            <span class="fake-send" aria-hidden="true">Send</span>
           </div>
-          <div id="nopeTag" class="nope-tag">NOPE!! TOO BORING</div>
+          <div class="nope-tag">NOPE!! TOO BORING</div>
         </div>
-        <p id="chatNote" class="subline compact anim-in d2">Go ahead, press Send...</p>
+        <p id="chatNote" class="subline compact anim-in d2">Nope. Refusing to let that leave drafts...</p>
       </div>
     </section>
 
-    <!-- Scene 3: Bouncing Cutout Word -->
-    <section class="scene" data-scene="3">
+    <!-- 8 -->
+    <section class="scene" data-duration="8000">
       <div class="scene-inner center-text">
-        <span class="chip chip-pink anim-in">Official verdict</span>
-        <h2 class="display-md anim-in d1">Because you deserve pure, chaotic, sparkling</h2>
-        <div class="cutout-word anim-in d2" aria-label="Magic">
-          <span class="c1">M</span>
-          <span class="c2">A</span>
-          <span class="c3">G</span>
-          <span class="c4">I</span>
-          <span class="c5">C</span>
-        </div>
-        <p class="hand-note anim-in d3">all twelve months of 2027.</p>
+        <span class="chip chip-yellow anim-in">Official verdict</span>
+        <h2 class="display-md anim-in d1">A forwarded WhatsApp graphic for Lasya?</h2>
+        <p class="hand-note anim-in d2">absolutely illegal. not on my watch.</p>
       </div>
     </section>
 
-    <!-- Scene 4: Interactive Balloon Pop -->
-    <section class="scene" data-scene="4">
+    <!-- 9: MAGIC Cutout -->
+    <section class="scene" data-duration="8500">
+      <div class="scene-inner center-text">
+        <span class="chip chip-pink anim-in">Because you deserve pure</span>
+        <div class="cutout-word anim-in d1" aria-label="Magic">
+          <span class="c1">M</span><span class="c2">A</span><span class="c3">G</span><span class="c4">I</span><span class="c5">C</span>
+        </div>
+        <p class="hand-note anim-in d2">all twelve months of 2027.</p>
+      </div>
+    </section>
+
+    <!-- 10: Wishes 1 -->
+    <section class="scene" data-duration="10000">
+      <div class="scene-inner center-text">
+        <span class="chip chip-lilac anim-in">2027 wishes &middot; Part I</span>
+        <div class="poetic-stack">
+          <p class="poetic-line anim-in">Soft, unbothered peace whenever you need it.</p>
+          <p class="poetic-line anim-in d2">Dreams that stop feeling far away and start happening.</p>
+          <p class="poetic-line anim-in d3">People who hype you up just as loudly behind your back.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11: Wishes 2 -->
+    <section class="scene" data-duration="10000">
+      <div class="scene-inner center-text">
+        <span class="chip chip-mint anim-in">2027 wishes &middot; Part II</span>
+        <div class="poetic-stack">
+          <p class="poetic-line pink anim-in">Iced drinks &amp; playlists that always hit 10/10.</p>
+          <p class="poetic-line pink anim-in d2">Spontaneous plans that turn into your favorite photos.</p>
+          <p class="poetic-line pink anim-in d3">Zero burnt toast mornings and unlimited giggles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12: Interactive Balloon Pop -->
+    <section class="scene" data-scene="balloons" data-interactive="true">
       <div class="scene-inner center-text">
         <span class="chip chip-yellow">Pop game &middot; <span id="popCount">0</span> / 6 popped</span>
-        <h2 class="display-md">Pop every balloon to collect your 2027 wishes!</h2>
+        <h2 class="display-md">Pop every balloon to continue your movie!</h2>
         <div id="balloonStage" class="balloon-stage" role="group" aria-label="Poppable wish balloons"></div>
         <div id="wishBox" class="wish-box" aria-live="polite">Tap a balloon to hear it pop!</div>
-        <button id="afterBalloonsBtn" class="btn btn-pink hidden-btn" type="button">Open your golden ticket &rarr;</button>
       </div>
     </section>
 
-    <!-- Scene 5: Scratch-Off Ticket + Hero Art + Vibe Stamper -->
-    <section class="scene" data-scene="5">
+    <!-- 13: Countdown -->
+    <section class="scene" data-scene="countdown" data-duration="8500">
+      <div class="scene-inner center-text">
+        <span class="chip chip-pink anim-in">Ready for your golden ticket?</span>
+        <div id="countdownNum" class="countdown-num">3</div>
+        <p class="hand-note anim-in d2">confetti cannons warming up...</p>
+      </div>
+    </section>
+
+    <!-- 14: 2026 -> 2027 -->
+    <section class="scene" data-scene="celebrate" data-duration="9500">
+      <div class="scene-inner center-text">
+        <span class="chip chip-mint anim-in">Midnight unlocked</span>
+        <div class="big-year anim-in d1">2027</div>
+        <h2 class="display-lg anim-in d2">Happy New Year, <em>Lasya!!</em></h2>
+        <p class="hand-note anim-in d3">this is officially your favorite year yet.</p>
+      </div>
+    </section>
+
+    <!-- 15: Scratch-Off Ticket + Letter + Vibe Stamper -->
+    <section class="scene" data-scene="scratch" data-duration="32000">
       <div class="scene-inner scrapbook-layout">
         <div class="polaroid-wrap anim-in">
           <div class="tape-strip top-left" aria-hidden="true"></div>
@@ -125,7 +219,7 @@
           <div class="scratch-box">
             <img src="./assets/hero.jpg" alt="Cute smiling plush golden star holding a sparkler with pastel balloons and disco ball" />
             <canvas id="scratchCanvas" aria-label="Scratch off golden foil to reveal your illustration"></canvas>
-            <div id="scratchHint" class="scratch-hint">Rub or click to scratch off!</div>
+            <div id="scratchHint" class="scratch-hint">Rub to scratch off!</div>
           </div>
           <p class="polaroid-caption">Happy New Year 2027, Lasya!</p>
           <span id="vibeStampBadge" class="vibe-stamp-badge hidden" aria-live="polite"></span>
@@ -135,9 +229,9 @@
           <span class="chip chip-pink">Edition 01 &middot; Just for you</span>
           <h2 class="display-lg">Dear <em>Lasya</em>,</h2>
           <p class="letter-text">
-            Here's to iced drinks on sunny afternoons, playlists that hit just right, spontaneous plans that become core memories, and zero tolerance for bad vibes. Keep being the sparkling chaos and sweet heart that makes every room happier.
+            Here's to sunny afternoons, playlists that hit just right, spontaneous plans that become core memories, and zero tolerance for bad vibes. Keep being the sparkling chaos and sweet heart that makes every room happier.
           </p>
-          <p class="letter-sign">Big confetti hugs &hearts;</p>
+          <p class="letter-sign">Big confetti hugs &mdash; Manish &hearts;</p>
 
           <div class="vibe-picker">
             <p class="vibe-title">Stamp your official 2027 era:</p>
@@ -152,8 +246,8 @@
       </div>
     </section>
 
-    <!-- Scene 6: Keepsake Finale -->
-    <section class="scene" data-scene="6">
+    <!-- 16: Keepsake Finale + Insta Mention -->
+    <section class="scene" data-scene="finale" data-interactive="true">
       <div class="scene-inner center-text">
         <div class="keepsake-frame anim-in">
           <img src="./assets/keepsake.jpg" alt="Cute strawberry pink bow tied around a sparkling party sparkler with tulips and happy cloud" />
@@ -176,18 +270,12 @@
 
         <div class="finale-btns anim-in d4">
           <button id="confettiBlastBtn" class="btn btn-pink" type="button">Throw confetti!</button>
-          <button id="replayBtn" class="btn btn-cream" type="button">Replay scrapbook</button>
+          <button id="replayBtn" class="btn btn-cream" type="button">Replay film</button>
         </div>
         <p class="made-by anim-in d4">Made for Lasya &middot; by Manish</p>
       </div>
     </section>
   </main>
-
-  <footer class="bottom-nav">
-    <button id="prevBtn" class="nav-pill" type="button">&larr; Back</button>
-    <span id="hintText" class="hint-text">Tap Next anytime</span>
-    <button id="nextBtn" class="nav-pill nav-pink" type="button">Next &rarr;</button>
-  </footer>
 
   <script src="./script.js"></script>
 </body>
