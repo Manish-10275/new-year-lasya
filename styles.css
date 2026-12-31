@@ -231,12 +231,37 @@ html, body {
 /* Cinematic story reel bar */
 .reel-bar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 45;
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+  display: flex; gap: 4px;
   padding: 0.52rem 0.9rem 0; pointer-events: none;
 }
-.reel-seg { height: 3px; border-radius: 999px; background: rgba(59, 35, 74, 0.14); overflow: hidden; }
-.reel-fill { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--pink), var(--lilac)); border-radius: 999px; transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.reel-seg { flex: 1; height: 3px; border-radius: 999px; background: rgba(59, 35, 74, 0.14); overflow: hidden; }
+.reel-fill { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--pink), var(--lilac)); border-radius: 999px; }
 .reel-seg.filled .reel-fill { width: 100%; }
+
+.recap-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin: 1.2rem auto 1rem; max-width: 600px; }
+.recap-chips span {
+  padding: 0.48rem 1rem; border-radius: 999px;
+  background: #fff; border: 2px solid var(--berry);
+  font-weight: 700; font-size: 0.88rem;
+  box-shadow: 3px 3px 0 var(--pink);
+}
+.poetic-stack { display: grid; gap: 1.2rem; max-width: 660px; margin: 1.1rem auto 0; }
+.poetic-line { font-family: var(--font-display); font-style: italic; font-size: clamp(1.32rem, 3.6vw, 1.95rem); line-height: 1.38; color: var(--berry); }
+.poetic-line.pink { color: var(--pink-deep); }
+.countdown-num {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(5.5rem, 20vw, 10rem); line-height: 1;
+  color: var(--pink-deep); text-shadow: 6px 6px 0 var(--yellow);
+  margin: 0.8rem 0 1rem;
+  transition: transform 0.3s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+.countdown-num.pop { transform: scale(1.18) rotate(-4deg); }
+.big-year {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(4.6rem, 16vw, 8.2rem); line-height: 1;
+  color: var(--pink-deep); text-shadow: 6px 6px 0 var(--yellow);
+  margin-bottom: 0.8rem;
+}
 
 /* Soft cinematic stage & overlapping dissolves */
 .stage {
@@ -246,7 +271,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5.5rem 1.25rem 5.4rem;
+  padding: 4.5rem 1.25rem 3.2rem;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
