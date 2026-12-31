@@ -32,12 +32,12 @@
   const replayBtn = document.getElementById('replayBtn');
 
   const balloons = [
-    { color: '#ff8fb1', emoji: '01', wish: 'Main-character energy every single month.' },
+    { color: '#ff8fb1', emoji: '01', wish: 'Someone who listens to you just as gently as you always listen.' },
     { color: '#ffd66b', emoji: '02', wish: 'Zero burnt toast mornings & endless good coffee.' },
     { color: '#b6a6ff', emoji: '03', wish: 'Giggles so loud you forget what was even funny.' },
     { color: '#8be8c9', emoji: '04', wish: 'Dream trips turning into real camera-roll memories.' },
-    { color: '#ffb3c6', emoji: '05', wish: 'Playlists that match every single happy mood.' },
-    { color: '#ffe599', emoji: '06', wish: 'Being loved loudly, gently, and always.' }
+    { color: '#ffb3c6', emoji: '05', wish: 'Lighter shoulders and peace that stays all year.' },
+    { color: '#ffe599', emoji: '06', wish: 'Being cared for loudly, gently, and always.' }
   ];
 
   // ---------- Confetti Canvas ----------
